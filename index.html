@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Space Grammar: Degrees of Comparison | Spotlight 6</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --space-dark: #0B0E2D; --space-mid: #1A1050;
+            --accent-blue: #00D2FF; --accent-pink: #FF6B9D;
+            --accent-orange: #FF9F43; --accent-green: #00E676;
+            --accent-yellow: #FFD600;
+            --card-bg: rgba(26, 16, 80, 0.85);
+            --card-border: rgba(0, 210, 255, 0.2);
+            --text: #E8E6FF; --text-light: #A29BFE;
+            --glow: 0 0 20px rgba(0, 210, 255, 0.3);
+            --glow-strong: 0 0 40px rgba(0, 210, 255, 0.5);
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #0B0E2D 0%, #151045 40%, #0B0E2D 100%);
+            color: var(--text); min-height: 100vh; overflow-x: hidden; position: relative;
+        }
+        .stars-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .star-dot { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--dur) ease-in-out infinite; }
+        @keyframes twinkle { 0%,100% { opacity:0.2; transform:scale(1); } 50% { opacity:1; transform:scale(1.3); } }
+        .nebula { position: fixed; width: 400px; height: 400px; border-radius: 50%; filter: blur(80px); opacity: 0.15; pointer-events: none; z-index: 0; }
+        .nebula-1 { background: var(--accent-pink); top: -100px; right: -100px; animation: nebulaFloat 25s ease-in-out infinite; }
+        .nebula-2 { background: var(--accent-blue); bottom: -150px; left: -100px; animation: nebulaFloat 30s ease-in-out infinite reverse; }
+        .nebula-3 { background: #7C3AED; top: 40%; left: 30%; animation: nebulaFloat 20s ease-in-out infinite; }
+        @keyframes nebulaFloat { 0%,100% { transform:translate(0,0) scale(1); } 33% { transform:translate(50px,-30px) scale(1.1); } 66% { transform:translate(-30px,50px) scale(0.9); } }
+        .rocket-float { position: fixed; font-size: 2rem; pointer-events: none; z-index: 1; animation: rocketFly 15s linear infinite; opacity: 0.6; }
+        @keyframes rocketFly { 0% { transform:translateY(100vh) rotate(-45deg); left:80%; } 100% { transform:translateY(-100vh) rotate(-45deg); left:85%; } }
+        .app-container { position: relative; z-index: 2; max-width: 950px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; padding: 30px 0 20px; }
+        .header-badge {
+            display: inline-block; background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+            color: var(--space-dark); padding: 6px 24px; border-radius: 30px;
+            font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px;
+            text-transform: uppercase; margin-bottom: 14px; box-shadow: var(--glow);
+        }
+        .header h1 {
+            font-size: 2.2rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink), var(--accent-orange));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            line-height: 1.2; margin-bottom: 6px;
+        }
+        .header .sub { font-size: 1.1rem; color: var(--text-light); font-weight: 700; }
+        .header p { color: var(--text-light); font-size: 0.9rem; opacity: 0.7; }
+        .mascot-area { text-align: center; margin: 20px 0; }
+        .mascot-img {
+            width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--accent-blue);
+            box-shadow: var(--glow-strong); animation: astroFloat 3s ease-in-out infinite;
+        }
+        @keyframes astroFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+        .mascot-speech {
+            background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 20px;
+            padding: 14px 22px; display: inline-block; margin-top: 12px; position: relative; max-width: 520px;
+            backdrop-filter: blur(10px);
+        }
+        .mascot-speech::before {
+            content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 10px solid var(--card-border);
+        }
+        .mascot-speech p { font-size: 0.9rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+        .stats-bar { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .stat-card {
+            flex: 1; min-width: 110px; background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 20px; padding: 16px; text-align: center; backdrop-filter: blur(10px); transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+        .stat-icon { font-size: 1.4rem; }
+        .stat-value { font-size: 1.5rem; font-weight: 900; color: var(--accent-blue); }
+        .stat-label { font-size: 0.7rem; color: var(--text-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .progress-container {
+            background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px;
+            padding: 18px 24px; margin-bottom: 20px; backdrop-filter: blur(10px);
+        }
+        .progress-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .progress-title { font-weight: 800; font-size: 0.9rem; }
+        .progress-text { font-weight: 700; font-size: 0.85rem; color: var(--accent-blue); }
+        .progress-bar { height: 12px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink)); border-radius: 10px; transition: width 0.6s ease; }
+        .nav-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+        .nav-tab {
+            background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 16px;
+            padding: 12px 24px; font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 800;
+            color: var(--text-light); cursor: pointer; transition: all 0.3s ease; backdrop-filter: blur(10px);
+        }
+        .nav-tab:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+            color: var(--space-dark); border-color: transparent; box-shadow: var(--glow);
+        }
+        .glass-card {
+            background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px;
+            padding: 28px; margin-bottom: 20px; backdrop-filter: blur(12px);
+        }
+        .theory-section { display: none; }
+        .theory-section.visible { display: block; animation: fadeInUp 0.5s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .theory-section h2 { font-size: 1.4rem; font-weight: 900; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .theory-section h2 .icon { font-size: 1.6rem; }
+        .rule-card {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--card-border);
+            border-radius: 18px; padding: 20px; margin-bottom: 14px; transition: all 0.3s ease;
+        }
+        .rule-card:hover { border-color: var(--accent-blue); box-shadow: var(--glow); }
+        .rule-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; color: var(--accent-blue); }
+        .rule-card p { font-size: 0.95rem; font-weight: 600; line-height: 1.6; margin-bottom: 8px; }
+        .rule-example {
+            background: rgba(0, 210, 255, 0.1); border-radius: 12px;
+            padding: 10px 16px; margin: 6px 0; display: flex; align-items: center; gap: 8px;
+        }
+        .rule-example span { font-family: 'Georgia', serif; font-style: italic; font-weight: 700; color: var(--accent-yellow); }
+        .theory-table {
+            width: 100%; border-collapse: separate; border-spacing: 0;
+            background: rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden;
+            margin-bottom: 16px; border: 1px solid var(--card-border);
+        }
+        .theory-table th {
+            background: linear-gradient(135deg, var(--accent-blue), #0077B6); color: var(--space-dark);
+            padding: 12px 16px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .theory-table td { padding: 10px 16px; text-align: center; font-weight: 600; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .theory-table tr:last-child td { border-bottom: none; }
+        .theory-table .en { font-family: 'Georgia', serif; font-style: italic; color: var(--accent-yellow); font-weight: 800; }
+        .theory-table tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+        .exception-card {
+            background: linear-gradient(135deg, rgba(255,107,157,0.15), rgba(255,159,67,0.15));
+            border: 2px solid rgba(255,107,157,0.3); border-radius: 18px; padding: 20px; margin-bottom: 14px;
+        }
+        .exception-card h3 { color: var(--accent-pink); font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .tip-box {
+            background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.3);
+            border-radius: 14px; padding: 16px 20px; display: flex; align-items: flex-start; gap: 12px; margin-top: 14px;
+        }
+        .tip-box .icon { font-size: 1.4rem; flex-shrink: 0; }
+        .tip-box p { font-size: 0.9rem; font-weight: 600; line-height: 1.6; }
+        .test-section { display: none; }
+        .test-section.visible { display: block; animation: fadeInUp 0.5s ease; }
+        .bonus-section { display: none; }
+        .bonus-section.visible { display: block; animation: fadeInUp 0.5s ease; }
+        .exercise-area {
+            background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 28px;
+            padding: 32px; backdrop-filter: blur(12px);
+        }
+        .exercise-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .exercise-number {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink)); color: var(--space-dark);
+            width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center;
+            justify-content: center; font-weight: 900; font-size: 1.2rem; box-shadow: var(--glow);
+        }
+        .exercise-type-badge {
+            background: rgba(0,210,255,0.15); color: var(--accent-blue); padding: 6px 16px;
+            border-radius: 20px; font-size: 0.8rem; font-weight: 800;
+        }
+        .question-text { font-size: 1.15rem; font-weight: 700; line-height: 1.6; margin-bottom: 24px; }
+        .question-text .en-word {
+            font-family: 'Georgia', serif; font-style: italic;
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+            color: var(--space-dark); padding: 2px 10px; border-radius: 8px; font-weight: 800;
+        }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .option-btn {
+            background: rgba(255,255,255,0.05); border: 2px solid var(--card-border); border-radius: 18px;
+            padding: 16px 20px; font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700;
+            color: var(--text); cursor: pointer; transition: all 0.3s ease; text-align: left;
+        }
+        .option-btn:hover { border-color: var(--accent-blue); background: rgba(0,210,255,0.1); transform: translateY(-2px); }
+        .option-btn.correct { border-color: var(--accent-green); background: rgba(0,230,118,0.15); color: var(--accent-green); animation: correctPulse 0.5s ease; }
+        .option-btn.wrong { border-color: var(--accent-pink); background: rgba(255,107,157,0.15); color: var(--accent-pink); animation: wrongShake 0.5s ease; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.5; }
+        .option-btn .en-opt { font-family: 'Georgia', serif; font-style: italic; font-weight: 800; }
+        @keyframes correctPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.03); } }
+        @keyframes wrongShake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-8px); } 75% { transform:translateX(8px); } }
+        .feedback { margin-top: 16px; padding: 18px 20px; border-radius: 18px; display: none; animation: fadeInUp 0.4s ease; }
+        .feedback.visible { display: flex; align-items: flex-start; gap: 12px; }
+        .feedback.correct { background: rgba(0,230,118,0.1); border: 2px solid var(--accent-green); }
+        .feedback.wrong { background: rgba(255,107,157,0.1); border: 2px solid var(--accent-pink); }
+        .feedback-icon { font-size: 1.6rem; flex-shrink: 0; }
+        .feedback-content h4 { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
+        .feedback.correct .feedback-content h4 { color: var(--accent-green); }
+        .feedback.wrong .feedback-content h4 { color: var(--accent-pink); }
+        .feedback-content p { font-size: 0.85rem; font-weight: 600; color: var(--text-light); line-height: 1.5; }
+        .explanation {
+            background: rgba(255,214,0,0.1); border-left: 3px solid var(--accent-yellow);
+            border-radius: 0 12px 12px 0; padding: 12px 16px; margin-top: 10px;
+            font-size: 0.85rem; font-weight: 600; line-height: 1.5;
+        }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 12px; flex-wrap: wrap; }
+        .nav-btn {
+            background: rgba(255,255,255,0.05); border: 2px solid var(--card-border); border-radius: 16px;
+            padding: 12px 24px; font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 700;
+            color: var(--text-light); cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;
+        }
+        .nav-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .nav-btn.primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+            color: var(--space-dark); border: none; box-shadow: var(--glow); font-weight: 800;
+        }
+        .nav-btn.primary:hover { box-shadow: var(--glow-strong); }
+        .start-btn {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink)); color: var(--space-dark);
+            border: none; border-radius: 20px; padding: 18px 50px; font-family: 'Nunito', sans-serif;
+            font-size: 1.15rem; font-weight: 900; cursor: pointer; box-shadow: var(--glow-strong);
+            transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 10px;
+        }
+        .start-btn:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(0,210,255,0.6); }
+        .results-screen { display: none; text-align: center; padding: 30px 20px; }
+        .results-screen.visible { display: block; animation: fadeInUp 0.6s ease; }
+        .results-title { font-size: 2rem; font-weight: 900; margin-bottom: 10px; }
+        .results-score { font-size: 3.5rem; font-weight: 900; color: var(--accent-blue); margin: 10px 0; }
+        .grade-badge { display: inline-block; padding: 10px 30px; border-radius: 20px; font-size: 1.5rem; font-weight: 900; margin: 16px 0; }
+        .grade-5 { background: linear-gradient(135deg, var(--accent-green), #00B894); color: white; }
+        .grade-4 { background: linear-gradient(135deg, var(--accent-blue), #0077B6); color: white; }
+        .grade-3 { background: linear-gradient(135deg, var(--accent-orange), #E17055); color: white; }
+        .grade-2 { background: linear-gradient(135deg, var(--accent-pink), #D63031); color: white; }
+        .stars-container { display: flex; justify-content: center; gap: 8px; margin: 16px 0; }
+        .result-star { font-size: 2.5rem; opacity: 0.2; transition: all 0.5s ease; }
+        .result-star.earned { opacity: 1; animation: starPop 0.5s ease; }
+        @keyframes starPop { 0% { transform:scale(0); } 50% { transform:scale(1.3); } 100% { transform:scale(1); } }
+        .results-stats { display: flex; justify-content: center; gap: 24px; margin: 20px 0; flex-wrap: wrap; }
+        .result-stat { text-align: center; }
+        .result-stat-value { font-size: 1.4rem; font-weight: 900; color: var(--accent-blue); }
+        .result-stat-label { font-size: 0.75rem; color: var(--text-light); font-weight: 700; }
+        .criteria-box {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--card-border);
+            border-radius: 18px; padding: 20px; margin: 20px auto; max-width: 400px; text-align: left;
+        }
+        .criteria-box h4 { text-align: center; margin-bottom: 12px; font-weight: 800; color: var(--accent-yellow); }
+        .criteria-row { display: flex; justify-content: space-between; padding: 6px 0; font-weight: 700; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .criteria-row:last-child { border-bottom: none; }
+        .game-area {
+            background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 28px;
+            padding: 32px; text-align: center; backdrop-filter: blur(12px);
+        }
+        .game-timer { font-size: 3rem; font-weight: 900; color: var(--accent-yellow); text-shadow: 0 0 20px rgba(255,214,0,0.5); margin-bottom: 10px; }
+        .game-score-display { font-size: 1.2rem; font-weight: 800; color: var(--accent-green); margin-bottom: 20px; }
+        .game-question-text { font-size: 1.5rem; font-weight: 800; margin-bottom: 24px; }
+        .game-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 500px; margin: 0 auto 20px; }
+        .game-opt-btn {
+            background: rgba(255,255,255,0.08); border: 2px solid var(--card-border); border-radius: 16px;
+            padding: 16px; font-family: 'Nunito', sans-serif; font-size: 1.05rem; font-weight: 800;
+            color: var(--text); cursor: pointer; transition: all 0.2s ease;
+        }
+        .game-opt-btn:hover { border-color: var(--accent-blue); transform: scale(1.05); }
+        .game-opt-btn.correct { border-color: var(--accent-green); background: rgba(0,230,118,0.2); color: var(--accent-green); }
+        .game-opt-btn.wrong { border-color: var(--accent-pink); background: rgba(255,107,157,0.2); color: var(--accent-pink); }
+        .game-opt-btn.disabled { pointer-events: none; opacity: 0.4; }
+        .game-opt-btn .en { font-family: 'Georgia', serif; font-style: italic; }
+        .game-over-screen { display: none; }
+        .game-over-screen.visible { display: block; animation: fadeInUp 0.5s ease; }
+        .confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; overflow: hidden; }
+        .confetti-piece { position: absolute; top: -10px; animation: confettiFall 3s ease-in-out forwards; }
+        @keyframes confettiFall { 0% { transform:translateY(0) rotate(0deg); opacity:1; } 100% { transform:translateY(100vh) rotate(720deg); opacity:0; } }
+        .planet { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+        .planet-1 { width: 120px; height: 120px; background: radial-gradient(circle at 35% 35%, #FF9F43, #E17055); top: 15%; right: 5%; opacity: 0.3; }
+        .planet-2 { width: 80px; height: 80px; background: radial-gradient(circle at 30% 30%, #00D2FF, #0077B6); bottom: 20%; left: 3%; opacity: 0.2; }
+        .planet-ring { position: absolute; width: 160px; height: 20px; border: 3px solid rgba(255,159,67,0.3); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%) rotateX(75deg); }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.5rem; }
+            .options-grid, .game-options { grid-template-columns: 1fr; }
+            .stats-bar { gap: 8px; }
+            .stat-card { min-width: 70px; padding: 12px; }
+            .stat-value { font-size: 1.2rem; }
+            .exercise-area, .game-area { padding: 20px; }
+            .nav-tabs { gap: 6px; }
+            .nav-tab { padding: 10px 16px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+    <div class="planet planet-1"><div class="planet-ring"></div></div>
+    <div class="planet planet-2"></div>
+    <div class="rocket-float">🚀</div>
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <div class="app-container">
+        <div class="header">
+            <div class="header-badge">🛸 Spotlight 6 • Подготовка к ВПР</div>
+            <h1>🌌 Space Grammar Mission</h1>
+            <div class="sub">Degrees of Comparison of Adjectives</div>
+            <p>Степени сравнения прилагательных • Полное правило + Тест + Бонус-игра</p>
+        </div>
+
+        <div class="mascot-area">
+            <img src="https://image.qwenlm.ai/public_source/73848cbc-d38c-460e-92a1-34f93d5b7de1/153692c84-fb06-4675-b5a1-2491d8e6a1c3.png" alt="Space Owl" class="mascot-img">
+            <div class="mascot-speech">
+                <p id="mascotText">🚀 Greetings, cadet! I'm Cosmo Owl — your space grammar guide! Let's explore the stars of English adjectives!</p>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-value" id="scoreValue">0</div><div class="stat-label">Очки</div></div>
+            <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value" id="correctValue">0</div><div class="stat-label">Верно</div></div>
+            <div class="stat-card"><div class="stat-icon">❌</div><div class="stat-value" id="wrongValue">0</div><div class="stat-label">Ошибки</div></div>
+            <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value" id="gradeValue">—</div><div class="stat-label">Оценка</div></div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-header">
+                <span class="progress-title">🛸 Миссия</span>
+                <span class="progress-text" id="progressText">Готов к старту</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('theory', this)">📖 Теория</button>
+            <button class="nav-tab" onclick="switchTab('test', this)">🧪 Тест (20)</button>
+            <button class="nav-tab" onclick="switchTab('bonus', this)">🎮 Бонус-игра</button>
+        </div>
+
+        <!-- THEORY -->
+        <div class="theory-section visible" id="theorySection">
+            <div class="glass-card">
+                <h2><span class="icon">📖</span> Degrees of Comparison — Полное правило</h2>
+
+                <div class="rule-card">
+                    <h3>📏 Positive Degree — Положительная степень</h3>
+                    <p>Начальная форма прилагательного. Признак без сравнения.</p>
+                    <div class="rule-example"><span>tall</span> — высокий &nbsp;|&nbsp; <span>beautiful</span> — красивый</div>
+                </div>
+                <div class="rule-card">
+                    <h3>📐 Comparative Degree — Сравнительная степень</h3>
+                    <p>Сравниваем <strong>два</strong> предмета. Обычно со словом <span class="en-rule">than</span>.</p>
+                </div>
+                <div class="rule-card">
+                    <h3>🏆 Superlative Degree — Превосходная степень</h3>
+                    <p>Предмет <strong>выделяется среди всех</strong>. Всегда с артиклем <span class="en-rule">the</span>.</p>
+                </div>
+
+                <h2 style="margin-top:24px;"><span class="icon">📏</span> Short Adjectives — Короткие прилагательные (1–2 слога)</h2>
+
+                <div class="rule-card">
+                    <h3>Правило 1: Обычные → +er / +est</h3>
+                    <div class="rule-example"><span>tall → tall<strong>er</strong> → <strong>the</strong> tall<strong>est</strong></span></div>
+                    <div class="rule-example"><span>fast → fast<strong>er</strong> → <strong>the</strong> fast<strong>est</strong></span></div>
+                    <div class="rule-example"><span>old → old<strong>er</strong> → <strong>the</strong> old<strong>est</strong></span></div>
+                </div>
+                <div class="rule-card">
+                    <h3>Правило 2: На -e → +r / +st</h3>
+                    <div class="rule-example"><span>large → larg<strong>er</strong> → <strong>the</strong> larg<strong>est</strong></span></div>
+                    <div class="rule-example"><span>nice → nic<strong>er</strong> → <strong>the</strong> nic<strong>est</strong></span></div>
+                </div>
+                <div class="rule-card">
+                    <h3>Правило 3: На -y → -ier / -iest</h3>
+                    <p>Меняем <span class="en-rule">y → i</span> и добавляем суффиксы.</p>
+                    <div class="rule-example"><span>happy → happ<strong>ier</strong> → <strong>the</strong> happ<strong>iest</strong></span></div>
+                    <div class="rule-example"><span>easy → eas<strong>ier</strong> → <strong>the</strong> eas<strong>iest</strong></span></div>
+                    <div class="rule-example"><span>heavy → heav<strong>ier</strong> → <strong>the</strong> heav<strong>iest</strong></span></div>
+                </div>
+                <div class="rule-card">
+                    <h3>Правило 4: CVC → удвоение +er / +est</h3>
+                    <p>Согласная-гласная-согласная → удваиваем последнюю букву.</p>
+                    <div class="rule-example"><span>big → big<strong>g</strong>er → <strong>the</strong> big<strong>g</strong>est</span></div>
+                    <div class="rule-example"><span>hot → hot<strong>t</strong>er → <strong>the</strong> hot<strong>t</strong>est</span></div>
+                    <div class="rule-example"><span>thin → thin<strong>n</strong>er → <strong>the</strong> thin<strong>n</strong>est</span></div>
+                </div>
+
+                <h2 style="margin-top:24px;"><span class="icon">📐</span> Long Adjectives — Длинные прилагательные (3+ слога)</h2>
+                <div class="rule-card">
+                    <h3>more / the most</h3>
+                    <p>Ставим <span class="en-rule">more</span> (comp.) и <span class="en-rule">the most</span> (superl.). Суффиксы НЕ добавляем!</p>
+                    <div class="rule-example"><span>beautiful → <strong>more</strong> beautiful → <strong>the most</strong> beautiful</span></div>
+                    <div class="rule-example"><span>interesting → <strong>more</strong> interesting → <strong>the most</strong> interesting</span></div>
+                    <div class="rule-example"><span>expensive → <strong>more</strong> expensive → <strong>the most</strong> expensive</span></div>
+                    <div class="rule-example"><span>dangerous → <strong>more</strong> dangerous → <strong>the most</strong> dangerous</span></div>
+                </div>
+
+                <h2 style="margin-top:24px;"><span class="icon">⚠️</span> Irregular Adjectives — Исключения</h2>
+                <div class="exception-card">
+                    <h3>⚠️ Запомни!</h3>
+                    <table class="theory-table" style="margin-bottom:0;">
+                        <thead><tr><th>Positive</th><th>Comparative</th><th>Superlative</th></tr></thead>
+                        <tbody>
+                            <tr><td class="en">good</td><td class="en"><strong>better</strong></td><td class="en"><strong>the best</strong></td></tr>
+                            <tr><td class="en">bad</td><td class="en"><strong>worse</strong></td><td class="en"><strong>the worst</strong></td></tr>
+                            <tr><td class="en">many / much</td><td class="en"><strong>more</strong></td><td class="en"><strong>the most</strong></td></tr>
+                            <tr><td class="en">little</td><td class="en"><strong>less</strong></td><td class="en"><strong>the least</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tip-box">
+                    <span class="icon">🧠</span>
+                    <p>
+                        <strong>Ключевые слова:</strong><br>
+                        • <span class="en-rule">than</span> = чем (сравнительная: <span class="en-rule">taller than</span>)<br>
+                        • <span class="en-rule">the</span> = превосходная (почти всегда): <span class="en-rule">the tallest</span>
+                    </p>
+                </div>
+                <div class="tip-box" style="margin-top:10px; background:rgba(0,210,255,0.1); border-color:rgba(0,210,255,0.3);">
+                    <span class="icon">📋</span>
+                    <p>
+                        <strong>Критерии оценивания (тест 20 вопросов):</strong><br>
+                        🟢 <strong>5 (отлично)</strong> — 18–20 (90–100%) &nbsp; 🔵 <strong>4 (хорошо)</strong> — 14–17 (70–85%)<br>
+                        🟠 <strong>3 (удовл.)</strong> — 10–13 (50–65%) &nbsp; 🔴 <strong>2 (неудовл.)</strong> — 0–9 (&lt;50%)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEST -->
+        <div class="test-section" id="testSection">
+            <div class="exercise-area" id="testArea">
+                <div style="text-align:center; padding:40px 20px;" id="testStartScreen">
+                    <div style="font-size:4rem; margin-bottom:16px;">🧪</div>
+                    <h2 style="font-size:1.6rem; font-weight:900; margin-bottom:10px;">Тест: 20 вопросов</h2>
+                    <p style="color:var(--text-light); font-weight:600; margin-bottom:20px;">Смешанные задания на все правила. Выбери правильный ответ.</p>
+                    <div class="criteria-box">
+                        <h4>📊 Критерии оценивания</h4>
+                        <div class="criteria-row"><span>🟢 Оценка «5» (отлично)</span><span>18–20</span></div>
+                        <div class="criteria-row"><span>🔵 Оценка «4» (хорошо)</span><span>14–17</span></div>
+                        <div class="criteria-row"><span>🟠 Оценка «3» (удовл.)</span><span>10–13</span></div>
+                        <div class="criteria-row"><span>🔴 Оценка «2» (неудовл.)</span><span>0–9</span></div>
+                    </div>
+                    <br>
+                    <button class="start-btn" onclick="startTest()">🚀 Начать тест</button>
+                </div>
+                <div id="testContent" style="display:none;"></div>
+            </div>
+            <div class="results-screen" id="testResults"></div>
+        </div>
+
+        <!-- BONUS GAME -->
+        <div class="bonus-section" id="bonusSection">
+            <div class="game-area" id="gameArea">
+                <div style="text-align:center; padding:40px 20px;" id="gameStartScreen">
+                    <div style="font-size:4rem; margin-bottom:16px;">🎮</div>
+                    <h2 style="font-size:1.6rem; font-weight:900; margin-bottom:10px;">⚡ Speed Bonus Game</h2>
+                    <p style="color:var(--text-light); font-weight:600; margin-bottom:8px;">Ответь на как можно больше вопросов за 60 секунд!</p>
+                    <p style="color:var(--accent-yellow); font-weight:800; margin-bottom:20px;">🏆 Бонусные очки за скорость!</p>
+                    <button class="start-btn" onclick="startGame()">🎮 Старт!</button>
+                </div>
+                <div id="gameContent" style="display:none;"></div>
+                <div class="game-over-screen" id="gameOverScreen"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Stars
+        const starsLayer = document.getElementById('starsLayer');
+        for (let i = 0; i < 150; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'star-dot';
+            dot.style.left = Math.random()*100+'%';
+            dot.style.top = Math.random()*100+'%';
+            const sz = 1 + Math.random()*2.5;
+            dot.style.width = sz+'px'; dot.style.height = sz+'px';
+            dot.style.setProperty('--dur', (2+Math.random()*4)+'s');
+            dot.style.animationDelay = Math.random()*5+'s';
+            starsLayer.appendChild(dot);
+        }
+
+        const state = {
+            score: 0, correct: 0, wrong: 0, grade: '—',
+            testQIdx: 0, testQs: [], testAnswered: false,
+            gameScore: 0, gameTimer: null, gameTimeLeft: 60,
+            gameQIdx: 0, gameQs: [], gameActive: false
+        };
+
+        function shuffleArr(arr) {
+            const a = [...arr];
+            for (let i = a.length-1; i > 0; i--) {
+                const j = Math.floor(Math.random()*(i+1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function setMascot(text) { document.getElementById('mascotText').textContent = text; }
+        function updateStats() {
+            document.getElementById('scoreValue').textContent = state.score;
+            document.getElementById('correctValue').textContent = state.correct;
+            document.getElementById('wrongValue').textContent = state.wrong;
+            document.getElementById('gradeValue').textContent = state.grade;
+        }
+        function showConfetti() {
+            const c = document.getElementById('confettiContainer');
+            c.innerHTML = '';
+            const colors = ['#00D2FF','#FF6B9D','#FF9F43','#FFD600','#00E676','#A29BFE'];
+            for (let i = 0; i < 60; i++) {
+                const p = document.createElement('div');
+                p.className = 'confetti-piece';
+                p.style.left = Math.random()*100+'%';
+                p.style.background = colors[Math.floor(Math.random()*colors.length)];
+                p.style.animationDelay = Math.random()*2+'s';
+                p.style.animationDuration = (2+Math.random()*2)+'s';
+                const sz = 6+Math.random()*8;
+                p.style.width = sz+'px'; p.style.height = sz+'px';
+                p.style.borderRadius = Math.random()>0.5?'50%':'2px';
+                c.appendChild(p);
+            }
+            setTimeout(()=>c.innerHTML='', 4000);
+        }
+
+        function getGrade(correct) {
+            const pct = correct/20;
+            if (pct>=0.9) return {grade:'5', label:'Отлично! 🟢', cls:'grade-5', stars:5};
+            if (pct>=0.7) return {grade:'4', label:'Хорошо! 🔵', cls:'grade-4', stars:4};
+            if (pct>=0.5) return {grade:'3', label:'Удовл. 🟠', cls:'grade-3', stars:3};
+            return {grade:'2', label:'Неудовл. 🔴', cls:'grade-2', stars:1};
+        }
+
+        // === TAB SWITCHING ===
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('theorySection').classList.remove('visible');
+            document.getElementById('testSection').classList.remove('visible');
+            document.getElementById('bonusSection').classList.remove('visible');
+            if (tab === 'theory') {
+                document.getElementById('theorySection').classList.add('visible');
+                setMascot('📖 Изучай правила! Короткие, длинные и исключения.');
+            } else if (tab === 'test') {
+                document.getElementById('testSection').classList.add('visible');
+                setMascot('🧪 Готов к тесту? 20 вопросов на все правила!');
+            } else {
+                document.getElementById('bonusSection').classList.add('visible');
+                setMascot('🎮 Бонус-игра! Ответь максимум за 60 секунд!');
+            }
+        }
+
+        // === ALL 20+ TEST QUESTIONS ===
+        const allQuestions = [
+            {q:'My house is ___ than yours. (big)', opts:['bigger','more big','biggest','the biggest'], correct:0, expl:'CVC: big → <span class="en-rule">bigger</span> (удвоение согласной)'},
+            {q:'She is the ___ girl in the class. (tall)', opts:['taller','more tall','tallest','the tallest'], correct:3, expl:'Superlative: <span class="en-rule">the tallest</span>.'},
+            {q:'Today is ___ than yesterday. (hot)', opts:['hotter','more hot','hottest','the hottest'], correct:0, expl:'CVC: hot → <span class="en-rule">hotter</span> (удвоение t).'},
+            {q:'This book is ___ than that one. (interesting)', opts:['interestinger','more interesting','most interesting','the most interesting'], correct:1, expl:'Long adjective: <span class="en-rule">more interesting</span>.'},
+            {q:'He is the ___ student in our school. (good)', opts:['gooder','better','the best','most good'], correct:2, expl:'Irregular: good → better → <span class="en-rule">the best</span>.'},
+            {q:'This road is ___ than that one. (narrow)', opts:['narrower','more narrow','narrowest','the narrowest'], correct:0, expl:'Short: narrow → <span class="en-rule">narrower</span>.'},
+            {q:'Winter is the ___ season of the year. (cold)', opts:['colder','more cold','coldest','the coldest'], correct:3, expl:'Superlative: <span class="en-rule">the coldest</span>.'},
+            {q:'Your answer is ___ than mine. (bad)', opts:['badder','worse','the worst','more bad'], correct:1, expl:'Irregular: bad → <span class="en-rule">worse</span>.'},
+            {q:'This flower is ___ than that one. (beautiful)', opts:['beautifuller','more beautiful','most beautiful','beautifullest'], correct:1, expl:'Long adjective: <span class="en-rule">more beautiful</span>.'},
+            {q:'She is ___ than her sister. (happy)', opts:['happier','more happy','happiest','the happiest'], correct:0, expl:'-y → -i + -er: happy → <span class="en-rule">happier</span>.'},
+            {q:'This is the ___ film I have ever seen. (good)', opts:['gooder','better','best','the best'], correct:3, expl:'Irregular superlative: <span class="en-rule">the best</span>.'},
+            {q:'A car is ___ than a bicycle. (fast)', opts:['faster','more fast','fastest','the fastest'], correct:0, expl:'Short: fast → <span class="en-rule">faster</span>.'},
+            {q:'This box is ___ than that one. (heavy)', opts:['heavier','more heavy','heaviest','the heaviest'], correct:0, expl:'-y → -i + -er: heavy → <span class="en-rule">heavier</span>.'},
+            {q:'It was the ___ day of my life. (bad)', opts:['badder','worser','the worst','more bad'], correct:2, expl:'Irregular: bad → worse → <span class="en-rule">the worst</span>.'},
+            {q:'My bag is ___ than yours. (small)', opts:['smaller','more small','smallest','the smallest'], correct:0, expl:'Short: small → <span class="en-rule">smaller</span>.'},
+            {q:'This is the ___ river in the world. (long)', opts:['longer','more long','longest','the longest'], correct:3, expl:'Superlative: <span class="en-rule">the longest</span>.'},
+            {q:'English is ___ than Chinese. (easy)', opts:['easier','more easy','easiest','the easiest'], correct:0, expl:'-y → -i + -er: easy → <span class="en-rule">easier</span>.'},
+            {q:'He is the ___ boy in the team. (young)', opts:['younger','more young','youngest','the youngest'], correct:3, expl:'Superlative: <span class="en-rule">the youngest</span>.'},
+            {q:'This problem is ___ than the last one. (difficult)', opts:['difficulter','more difficult','most difficult','the most difficult'], correct:1, expl:'Long (3 слога): <span class="en-rule">more difficult</span>.'},
+            {q:'The sun is ___ than the moon. (bright)', opts:['brighter','more bright','brightest','the brightest'], correct:0, expl:'Short: bright → <span class="en-rule">brighter</span>.'},
+            {q:'This cake is ___ than the one you made. (nice)', opts:['nicer','more nice','nicest','the nicest'], correct:0, expl:'Ends in -e: nice → <span class="en-rule">nicer</span> (+r).'},
+            {q:'She is the ___ person I know. (kind)', opts:['kinder','more kind','kindest','the kindest'], correct:3, expl:'Superlative: <span class="en-rule">the kindest</span>.'},
+            {q:'This test is ___ than the previous one. (hard)', opts:['harder','more hard','hardest','the hardest'], correct:0, expl:'Short: hard → <span class="en-rule">harder</span>.'},
+            {q:'Mount Everest is the ___ mountain in the world. (high)', opts:['higher','more high','highest','the highest'], correct:3, expl:'Superlative: <span class="en-rule">the highest</span>.'},
+            {q:'My room is ___ than yours. (clean)', opts:['cleaner','more clean','cleanest','the cleanest'], correct:0, expl:'Short: clean → <span class="en-rule">cleaner</span>.'},
+            {q:'This story is ___ than the one I read before. (funny)', opts:['funnier','more funny','funniest','the funniest'], correct:0, expl:'-y → -i + -er: funny → <span class="en-rule">funnier</span>.'},
+            {q:'He runs ___ than his friend. (quick)', opts:['quicker','more quick','quickest','the quickest'], correct:0, expl:'Short: quick → <span class="en-rule">quicker</span>.'},
+            {q:'This is the ___ hotel in the city. (expensive)', opts:['expensiver','more expensive','most expensive','the most expensive'], correct:3, expl:'Long: <span class="en-rule">the most expensive</span>.'},
+            {q:'Summer is ___ than spring. (warm)', opts:['warmer','more warm','warmest','the warmest'], correct:0, expl:'Short: warm → <span class="en-rule">warmer</span>.'},
+            {q:'She is the ___ singer in the world. (famous)', opts:['famouser','more famous','most famous','the most famous'], correct:3, expl:'Long (2 слога на -ous): <span class="en-rule">the most famous</span>.'},
+            {q:'This pencil is ___ than that one. (short)', opts:['shorter','more short','shortest','the shortest'], correct:0, expl:'Short: short → <span class="en-rule">shorter</span>.'},
+            {q:'It was the ___ journey of my life. (far)', opts:['farer','farther','the farthest','more far'], correct:2, expl:'Irregular: far → farther → <span class="en-rule">the farthest</span>.'},
+            {q:'His hair is ___ than mine. (long)', opts:['longer','more long','longest','the longest'], correct:0, expl:'Short: long → <span class="en-rule">longer</span>.'},
+            {q:'This is the ___ movie ever. (popular)', opts:['popularer','more popular','most popular','the most popular'], correct:3, expl:'Long: <span class="en-rule">the most popular</span>.'},
+            {q:'The elephant is ___ than the cat. (large)', opts:['larger','more large','largest','the largest'], correct:0, expl:'Ends in -e: large → <span class="en-rule">larger</span> (+r).'},
+        ];
+
+        // === TEST ===
+        function startTest() {
+            state.testQs = shuffleArr(allQuestions).slice(0, 20);
+            state.testQIdx = 0;
+            state.testAnswered = false;
+            state.correct = 0;
+            state.wrong = 0;
+            state.score = 0;
+            state.grade = '—';
+            updateStats();
+            document.getElementById('testStartScreen').style.display = 'none';
+            document.getElementById('testContent').style.display = 'block';
+            document.getElementById('testResults').classList.remove('visible');
+            document.getElementById('progressText').textContent = 'Вопрос 1 из 20';
+            document.getElementById('progressFill').style.width = '5%';
+            renderTestQuestion();
+        }
+
+        function renderTestQuestion() {
+            const q = state.testQs[state.testQIdx];
+            const area = document.getElementById('testContent');
+            state.testAnswered = false;
+
+            const shuffled = shuffleArr([0,1,2,3]);
+
+            let html = `
+                <div class="exercise-header">
+                    <div class="exercise-number">${state.testQIdx+1}</div>
+                    <div class="exercise-type-badge">Вопрос ${state.testQIdx+1} / 20</div>
+                </div>
+                <div class="question-text">${q.q.replace(/\((\w+)\)/, '— <span class="en-word">$1</span>')}</div>
+                <div class="options-grid">`;
+
+            shuffled.forEach(idx => {
+                html += `<button class="option-btn" onclick="checkTest(${idx}, this)"><span class="en-opt">${q.opts[idx]}</span></button>`;
+            });
+
+            html += `</div>
+                <div class="feedback" id="testFb">
+                    <span class="feedback-icon" id="testFbIcon"></span>
+                    <div class="feedback-content">
+                        <h4 id="testFbTitle"></h4>
+                        <p id="testFbText"></p>
+                        <div class="explanation" id="testExpl" style="display:none;"></div>
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="resetTest()">🔄 Заново</button>
+                    <button class="nav-btn primary" id="testNextBtn" onclick="nextTest()" style="display:none;">Дальше ➡️</button>
+                </div>`;
+
+            area.innerHTML = html;
+            setMascot(`Вопрос ${state.testQIdx+1}. Выбирай ответ! 🚀`);
+        }
+
+        function checkTest(selected, btn) {
+            if (state.testAnswered) return;
+            state.testAnswered = true;
+            const q = state.testQs[state.testQIdx];
+            const isCorrect = selected === q.correct;
+
+            document.querySelectorAll('.option-btn').forEach(b => {
+                b.classList.add('disabled');
+                const optText = b.querySelector('.en-opt').textContent;
+                if (optText === q.opts[q.correct]) b.classList.add('correct');
+            });
+            if (!isCorrect) { btn.classList.add('wrong'); state.wrong++; }
+            else { state.correct++; state.score += 5; }
+
+            const fb = document.getElementById('testFb');
+            if (isCorrect) {
+                fb.className = 'feedback visible correct';
+                document.getElementById('testFbIcon').textContent = '🎉';
+                document.getElementById('testFbTitle').textContent = 'Correct! +5 очков';
+                document.getElementById('testFbText').textContent = 'Отлично! Правильный ответ!';
+                showConfetti();
+            } else {
+                fb.className = 'feedback visible wrong';
+                document.getElementById('testFbIcon').textContent = '😔';
+                document.getElementById('testFbTitle').textContent = 'Incorrect';
+                document.getElementById('testFbText').textContent = 'Правильный ответ: ' + q.opts[q.correct];
+            }
+
+            const expl = document.getElementById('testExpl');
+            expl.style.display = 'block';
+            expl.innerHTML = q.expl;
+            document.getElementById('testNextBtn').style.display = 'inline-flex';
+            updateStats();
+            const pct = ((state.testQIdx+1)/20)*100;
+            document.getElementById('progressFill').style.width = pct+'%';
+            document.getElementById('progressText').textContent = `Вопрос ${state.testQIdx+1} из 20`;
+        }
+
+        function nextTest() {
+            state.testQIdx++;
+            if (state.testQIdx >= 20) showTestResults();
+            else renderTestQuestion();
+        }
+
+        function showTestResults() {
+            document.getElementById('testContent').style.display = 'none';
+            const r = document.getElementById('testResults');
+            r.classList.add('visible');
+            const g = getGrade(state.correct);
+            state.grade = g.grade;
+            updateStats();
+            let starsHtml = '';
+            for (let i = 0; i < 5; i++) starsHtml += `<span class="result-star ${i<g.stars?'earned':''}" style="animation-delay:${i*0.3}s">⭐</span>`;
+            r.innerHTML = `
+                <div style="font-size:4rem; margin-bottom:16px;">${state.correct>=14?'🏆':state.correct>=10?'🌟':'📚'}</div>
+                <h2 class="results-title">Тест завершён!</h2>
+                <div class="results-score">${state.score}</div>
+                <p style="color:var(--text-light); font-weight:700;">очков</p>
+                <div class="stars-container">${starsHtml}</div>
+                <div class="grade-badge ${g.cls}">Оценка: ${g.label}</div>
+                <div class="results-stats">
+                    <div class="result-stat"><div class="result-stat-value">${state.correct}</div><div class="result-stat-label">Верных</div></div>
+                    <div class="result-stat"><div class="result-stat-value">${state.wrong}</div><div class="result-stat-label">Ошибок</div></div>
+                    <div class="result-stat"><div class="result-stat-value">${Math.round((state.correct/20)*100)}%</div><div class="result-stat-label">Процент</div></div>
+                </div>
+                <div class="criteria-box" style="margin:20px auto;">
+                    <h4>📊 Критерии</h4>
+                    <div class="criteria-row"><span>🟢 «5»</span><span>18–20</span></div>
+                    <div class="criteria-row"><span>🔵 «4»</span><span>14–17</span></div>
+                    <div class="criteria-row"><span>🟠 «3»</span><span>10–13</span></div>
+                    <div class="criteria-row"><span>🔴 «2»</span><span>0–9</span></div>
+                </div>
+                <br>
+                <button class="start-btn" onclick="resetTest()">🔄 Пройти заново</button>`;
+            if (state.correct >= 14) showConfetti();
+            setMascot(state.correct>=14?'🎉 Отличный результат! 🚀':'📖 Повтори правила и попробуй снова!');
+        }
+
+        function resetTest() {
+            document.getElementById('testStartScreen').style.display = 'block';
+            document.getElementById('testContent').style.display = 'none';
+            document.getElementById('testResults').classList.remove('visible');
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('progressText').textContent = 'Готов к старту';
+            state.score = 0; state.correct = 0; state.wrong = 0; state.grade = '—';
+            updateStats();
+            setMascot('Готов к тесту? 🧪');
+        }
+
+        // === BONUS SPEED GAME ===
+        const gameQBank = [
+            {q:'big → compar.', opts:['bigger','more big','biggest','the biggest'], correct:0},
+            {q:'beautiful → superl.', opts:['beautifuller','the most beautiful','more beautiful','beautifulest'], correct:1},
+            {q:'good → compar.', opts:['gooder','better','the best','more good'], correct:1},
+            {q:'happy → compar.', opts:['happier','more happy','happiest','happyier'], correct:0},
+            {q:'hot → compar.', opts:['hotter','more hot','hotest','hoter'], correct:0},
+            {q:'far → superl.', opts:['farer','further','the farthest','more far'], correct:2},
+            {q:'bad → compar.', opts:['badder','worse','the worst','more bad'], correct:1},
+            {q:'easy → superl.', opts:['easyest','more easy','the easiest','easier'], correct:2},
+            {q:'cold → compar.', opts:['colder','more cold','coldest','the coldest'], correct:0},
+            {q:'expensive → compar.', opts:['expensiver','more expensive','most expensive','expensivest'], correct:1},
+            {q:'fast → superl.', opts:['faster','more fast','fastest','the fastest'], correct:3},
+            {q:'heavy → compar.', opts:['heavier','more heavy','heaviest','heavyier'], correct:0},
+            {q:'interesting → superl.', opts:['interestinger','the most interesting','more interesting','interestingest'], correct:1},
+            {q:'thin → compar.', opts:['thinner','more thin','thinest','thiner'], correct:0},
+            {q:'nice → compar.', opts:['nicer','more nice','nicest','the nicest'], correct:0},
+            {q:'good → superl.', opts:['gooder','better','the best','most good'], correct:2},
+            {q:'bad → superl.', opts:['badder','worser','the worst','most bad'], correct:2},
+            {q:'long → compar.', opts:['longer','more long','longest','the longest'], correct:0},
+            {q:'dangerous → superl.', opts:['dangerouser','more dangerous','the most dangerous','dangerousest'], correct:2},
+            {q:'young → compar.', opts:['younger','more young','youngest','the youngest'], correct:0},
+            {q:'little → compar.', opts:['littler','less','the least','more little'], correct:1},
+            {q:'much → superl.', opts:['mucher','more','the most','muchest'], correct:2},
+            {q:'large → compar.', opts:['larger','more large','largest','the largest'], correct:0},
+            {q:'funny → superl.', opts:['funnyest','more funny','the funniest','funnier'], correct:2},
+            {q:'warm → compar.', opts:['warmer','more warm','warmest','the warmest'], correct:0},
+            {q:'famous → superl.', opts:['famouser','more famous','the most famous','famousest'], correct:2},
+            {q:'bright → compar.', opts:['brighter','more bright','brightest','the brightest'], correct:0},
+            {q:'clean → superl.', opts:['cleaner','more clean','the cleanest','cleanest'], correct:2},
+            {q:'hard → compar.', opts:['harder','more hard','hardest','the hardest'], correct:0},
+            {q:'popular → superl.', opts:['popularer','more popular','the most popular','popularedest'], correct:2},
+            {q:'wide → compar.', opts:['wider','more wide','widest','the widest'], correct:0},
+            {q:'short → compar.', opts:['shorter','more short','shortest','the shortest'], correct:0},
+            {q:'strong → superl.', opts:['stronger','more strong','the strongest','strongest'], correct:2},
+            {q:'rich → compar.', opts:['richer','more rich','richest','the richest'], correct:0},
+            {q:'poor → compar.', opts:['poorer','more poor','poorest','the poorest'], correct:0},
+        ];
+
+        function startGame() {
+            document.getElementById('gameStartScreen').style.display = 'none';
+            document.getElementById('gameOverScreen').classList.remove('visible');
+            document.getElementById('gameContent').style.display = 'block';
+            state.gameScore = 0;
+            state.gameTimeLeft = 60;
+            state.gameActive = true;
+            state.gameQs = shuffleArr(gameQBank);
+            state.gameQIdx = 0;
+            renderGameQuestion();
+            setMascot('⚡ Время пошло! 60 секунд! Давай!');
+            if (state.gameTimer) clearInterval(state.gameTimer);
+            state.gameTimer = setInterval(()=>{
+                state.gameTimeLeft--;
+                updateGameTimer();
+                if (state.gameTimeLeft <= 0) endGame();
+            }, 1000);
+        }
+
+        function updateGameTimer() {
+            const el = document.getElementById('gameTimerDisplay');
+            if (el) {
+                el.textContent = state.gameTimeLeft + 's';
+                if (state.gameTimeLeft <= 10) el.style.color = 'var(--accent-pink)';
+                else el.style.color = 'var(--accent-yellow)';
+            }
+            const sd = document.getElementById('gameScoreDisplay');
+            if (sd) sd.textContent = 'Счёт: ' + state.gameScore + ' 🏆';
+        }
+
+        function renderGameQuestion() {
+            if (state.gameQIdx >= state.gameQs.length) {
+                state.gameQs = shuffleArr(gameQBank);
+                state.gameQIdx = 0;
+            }
+            const q = state.gameQs[state.gameQIdx];
+            const area = document.getElementById('gameContent');
+            const shuffled = shuffleArr([0,1,2,3]);
+            let html = `
+                <div class="game-timer" id="gameTimerDisplay">${state.gameTimeLeft}s</div>
+                <div class="game-score-display" id="gameScoreDisplay">Счёт: ${state.gameScore} 🏆</div>
+                <div class="game-question-text">${q.q}</div>
+                <div class="game-options">`;
+            shuffled.forEach(idx => {
+                html += `<button class="game-opt-btn" onclick="checkGame(${idx}, this)"><span class="en">${q.opts[idx]}</span></button>`;
+            });
+            html += `</div>`;
+            area.innerHTML = html;
+        }
+
+        function checkGame(selected, btn) {
+            if (!state.gameActive) return;
+            const q = state.gameQs[state.gameQIdx];
+            const isCorrect = selected === q.correct;
+            const buttons = document.querySelectorAll('.game-opt-btn');
+            buttons.forEach(b => {
+                b.classList.add('disabled');
+                if (b.querySelector('.en').textContent === q.opts[q.correct]) b.classList.add('correct');
+            });
+            if (isCorrect) {
+                state.gameScore += 10 + Math.floor(state.gameTimeLeft / 10) * 2;
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('wrong');
+            }
+            updateGameTimer();
+            setTimeout(()=>{
+                state.gameQIdx++;
+                if (state.gameActive) renderGameQuestion();
+            }, isCorrect ? 400 : 700);
+        }
+
+        function endGame() {
+            state.gameActive = false;
+            if (state.gameTimer) clearInterval(state.gameTimer);
+            document.getElementById('gameContent').style.display = 'none';
+            const over = document.getElementById('gameOverScreen');
+            over.classList.add('visible');
+            const g = state.gameScore >= 200 ? '5' : state.gameScore >= 120 ? '4' : state.gameScore >= 60 ? '3' : '2';
+            state.score += state.gameScore;
+            updateStats();
+            const label = g==='5'?'🌟 Отлично!':g==='4'?'👍 Хорошо!':g==='3'?'💪 Неплохо!':'📖 Подучи!';
+            over.innerHTML = `
+                <div style="font-size:4rem; margin-bottom:16px;">⏱️</div>
+                <h2 style="font-size:1.6rem; font-weight:900; margin-bottom:10px;">Время вышло!</h2>
+                <div style="font-size:3rem; font-weight:900; color:var(--accent-blue); margin:10px 0;">${state.gameScore}</div>
+                <p style="color:var(--text-light); font-weight:700; margin-bottom:16px;">бонусных очков</p>
+                <div class="grade-badge grade-${g}" style="margin-bottom:20px;">${label}</div>
+                <br>
+                <button class="start-btn" onclick="startGame()">🔄 Ещё раз!</button>`;
+            if (state.gameScore >= 120) showConfetti();
+            setMascot(state.gameScore>=120?'🎉 Супер-результат! 🚀':'Попробуй ещё раз! 🦉');
+        }
+
+        updateStats();
+    </script>
+</body>
+</html>
+
